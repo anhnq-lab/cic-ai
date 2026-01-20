@@ -1,100 +1,62 @@
-import axios, { AxiosInstance } from 'axios';
+import axios, { AxiosInstance } from 'axios'
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
 
-class APIClient {
-    private client: AxiosInstance;
+class ChatbotAPI {
+    private instance: AxiosInstance
 
     constructor() {
-        this.client = axios.create({
-            baseURL: API_URL,
+        this.instance = axios.create({
+            baseURL: `${API_URL}/api/v1`,
             headers: {
                 'Content-Type': 'application/json',
             },
-            timeout: 30000, // 30 seconds
-        });
-
-        // Request interceptor
-        this.client.interceptors.request.use(
-            (config) => {
-                // Add auth token if available
-                const token = localStorage.getItem('token');
-                if (token) {
-                    config.headers.Authorization = `Bearer ${token}`;
-                }
-                return config;
-            },
-            (error) => Promise.reject(error)
-        );
-
-        // Response interceptor
-        this.client.interceptors.response.use(
-            (response) => response,
-            (error) => {
-                // Handle errors globally
-                if (error.response?.status === 401) {
-                    // Handle unauthorized
-                    localStorage.removeItem('token');
-                }
-                return Promise.reject(error);
-            }
-        );
+            timeout: 30000,
+        })
     }
 
-    // Health check
-    async healthCheck() {
-        return this.client.get('/health');
-    }
-
-    // Chat API
-    async sendMessage(conversationId: string, message: string) {
-        return this.client.post('/api/v1/chat/messages', {
+    // Chat endpoints
+    async sendMessage(message: string, conversationId?: string) {
+        const response = await this.instance.post('/chat', {
+            message,
             conversation_id: conversationId,
-            content: message,
-        });
+            use_rag: true,
+            max_context_chunks: 5
+        })
+        return response.data
     }
 
-    async createConversation(channel: string, useCase: string) {
-        return this.client.post('/api/v1/chat/conversations', {
+    // Conversations
+    async createConversation(channel = 'web', useCase = 'customer_support') {
+        const response = await this.instance.post('/conversations', {
             channel,
             use_case: useCase,
-        });
+        })
+        return response.data
     }
 
     async getConversation(conversationId: string) {
-        return this.client.get(`/api/v1/chat/conversations/${conversationId}`);
+        const response = await this.instance.get(`/conversations/${conversationId}`)
+        return response.data
     }
 
-    // Documents API
+    // Documents
     async uploadDocument(file: File, knowledgeBaseId: string) {
-        const formData = new FormData();
-        formData.append('file', file);
-        formData.append('knowledge_base_id', knowledgeBaseId);
+        const formData = new FormData()
+        formData.append('file', file)
+        formData.append('knowledge_base_id', knowledgeBaseId)
 
-        return this.client.post('/api/v1/documents/upload', formData, {
-            headers: {
-                'Content-Type': 'multipart/form-data',
-            },
-        });
+        const response = await this.instance.post('/documents/upload', formData, {
+            headers: { 'Content-Type': 'multipart/form-data' },
+        })
+        return response.data
     }
 
     async listDocuments(knowledgeBaseId?: string) {
-        const params = knowledgeBaseId ? { knowledge_base_id: knowledgeBaseId } : {};
-        return this.client.get('/api/v1/documents', { params });
-    }
-
-    async deleteDocument(documentId: string) {
-        return this.client.delete(`/api/v1/documents/${documentId}`);
-    }
-
-    // Admin API
-    async getAnalytics() {
-        return this.client.get('/api/v1/admin/analytics');
-    }
-
-    async listConversations() {
-        return this.client.get('/api/v1/admin/conversations');
+        const params = knowledgeBaseId ? { knowledge_base_id: knowledgeBaseId } : {}
+        const response = await this.instance.get('/documents', { params })
+        return response.data
     }
 }
 
-export const apiClient = new APIClient();
+export const chatApi = new ChatbotAPI()
