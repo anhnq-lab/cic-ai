@@ -1,36 +1,169 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Chatbot Platform
 
-## Getting Started
+Enterprise AI Chatbot Platform with RAG (Retrieval-Augmented Generation) capabilities.
 
-First, run the development server:
+## Features
 
+- 🤖 **Multi-Use Case**: Customer Support, HR Bot, IT Support, Sales Assistant
+- 🌐 **Multi-Channel**: Web App + Telegram Bot
+- 🔍 **RAG-Powered**: Intelligent document search with hybrid retrieval (semantic + keyword)
+- 💬 **Smart LLM Routing**: Cost optimization with Flash-Lite → Pro routing
+- 📚 **Knowledge Base**: PDF, DOCX, Web crawling support
+- 🎯 **Citation**: Source-backed responses
+- 📊 **Analytics**: Usage tracking and insights
+- 🔒 **Secure**: RLS policies, authentication, encryption
+
+## Tech Stack
+
+### Backend
+- **Framework**: Python FastAPI
+- **LLM**: Google Gemini (Flash-Lite + 3 Pro)
+- **RAG**: LangChain + LlamaIndex
+- **Vector DB**: Supabase (PostgreSQL + pgvector)
+- **Cache**: Redis
+- **Queue**: Celery
+
+### Frontend
+- **Framework**: Next.js 15 (TypeScript)
+- **UI**: TailwindCSS + Shadcn/ui
+- **State**: Zustand
+- **Real-time**: WebSocket
+
+## Quick Start
+
+### Prerequisites
+- Python 3.11+
+- Node.js 20+
+- Docker & Docker Compose (optional)
+- Supabase account
+- Google Gemini API key
+
+### Environment Setup
+
+1. **Clone repository**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <repository-url>
+cd ai-chatbot-platform
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Backend Setup**
+```bash
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env  # Edit with your credentials
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. **Frontend Setup**
+```bash
+cd frontend
+npm install
+cp .env.local.example .env.local  # Edit with your credentials
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Running with Docker
 
-## Learn More
+```bash
+docker-compose up
+```
 
-To learn more about Next.js, take a look at the following resources:
+- Backend: http://localhost:8000
+- Frontend: http://localhost:3000
+- API Docs: http://localhost:8000/docs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Running Locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Backend:**
+```bash
+cd backend
+source venv/bin/activate
+uvicorn app.main:app --reload
+```
 
-## Deploy on Vercel
+**Frontend:**
+```bash
+cd frontend
+npm run dev
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+├── backend/
+│   ├── app/
+│   │   ├── api/          # API routes
+│   │   ├── core/         # Config, dependencies
+│   │   ├── models/       # Database models
+│   │   ├── services/     # Business logic
+│   │   └── utils/        # Helper functions
+│   ├── tests/            # Unit & integration tests
+│   └── scripts/          # Database migrations, utils
+├── frontend/
+│   ├── src/
+│   │   ├── app/          # Next.js pages
+│   │   ├── components/   # React components
+│   │   ├── lib/          # Utilities
+│   │   └── store/        # State management
+│   └── public/           # Static assets
+└── plans/                # Implementation plans
+
+## Configuration
+
+### Backend (.env)
+```env
+SUPABASE_URL=your_supabase_url
+GEMINI_API_KEY=your_gemini_api_key
+TELEGRAM_BOT_TOKEN=your_bot_token
+# See backend/.env for full list
+```
+
+### Frontend (.env.local)
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+```
+
+## Development
+
+### Code Quality
+```bash
+# Backend linting
+cd backend
+ruff check .
+black .
+
+# Frontend linting
+cd frontend
+npm run lint
+```
+
+### Testing
+```bash
+# Backend tests
+cd backend
+pytest
+
+# Frontend tests
+cd frontend
+npm test
+```
+
+## Deployment
+
+See `plans/260120-1957-ai-chatbot-platform/phase-10-integration.md` for deployment guide.
+
+## Documentation
+
+- [Implementation Plan](./plans/260120-1957-ai-chatbot-platform/plan.md)
+- [Phase 01: Setup](./plans/260120-1957-ai-chatbot-platform/phase-01-setup.md)
+- [Phase 02: Database](./plans/260120-1957-ai-chatbot-platform/phase-02-database.md)
+- [API Documentation](http://localhost:8000/docs) (when running)
+
+## License
+
+MIT
+
+## Support
+
+For issues and questions, please create a GitHub issue.

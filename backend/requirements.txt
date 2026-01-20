@@ -1,0 +1,39 @@
+# Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# LangChain & RAG
+langchain==0.1.0
+langchain-google-genai==0.0.6
+llama-index==0.9.48
+
+# Database & Vector Store
+supabase==2.10.0  # Upgraded from 2.3.0 to support httpx 0.25+
+psycopg2-binary==2.9.9
+pgvector==0.2.4
+
+# Cache & Queue
+redis==5.0.1
+celery==5.3.4
+
+# Telegram Bot
+python-telegram-bot==20.7
+
+# Utils
+pydantic==2.5.3
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+httpx  # Version will be auto-resolved by pip based on other dependencies
+
+# Data Processing
+beautifulsoup4==4.12.2
+lxml==5.1.0
+PyPDF2==3.0.1
+python-docx==1.1.0
+
+# Google Gemini AI
+google-generativeai==0.3.2
+
+# Monitoring
+sentry-sdk[fastapi]==1.40.0
